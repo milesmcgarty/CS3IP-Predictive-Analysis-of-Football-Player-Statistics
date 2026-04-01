@@ -1,0 +1,89 @@
+Predictive Analysis of Football Player Statistics
+
+This project uses machine learning to predict next-season expected goals (xG) for football players based on historical performance data
+
+The aim is to model player performance trends and explore long-term trajectory prediction using statistical and machine learning techniques
+
+
+
+
+Aims and Objectives
+
+- Predict next-season xG using historical player data
+- Compare multiple models (Baseline, Linear Regression, XGBoost, LSTM)
+- Analyse player performance trends over time
+- Evaluate model performance using MAE, RMSE, and R²
+
+
+
+
+Dataset
+
+- Source: FBref player statistics
+- Seasons: 2018–2023
+- Format: Player–Season level data
+- Features include:
+  - Age
+  - Minutes played
+  - xG, xA
+  - Shots
+  - Touches in penalty area
+
+Target variable:
+- Next-season xG (xG_Next)
+
+
+
+
+
+Project Structure
+
+├── data/           # Raw and processed datasets  
+├── models/         # Machine learning models  
+├── gui/            # Streamlit GUI application  
+├── .streamlit/     # Streamlit config  
+
+
+
+
+Models
+
+- Baseline (previous season xG)
+- Linear Regression
+- XGBoost
+- LSTM (temporal modelling)
+
+
+
+
+Evaluation Metrics
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+
+
+
+
+How to Run
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Run models:
+   python models/01_baseline.py
+
+3. Run Streamlit app:
+   streamlit run gui/streamlit_gui.py
+
+
+
+Written by:
+
+Miles McGarty  31006237
+BSc Computer Science  
+University of Reading
+
+
+
