@@ -1,89 +1,148 @@
-Predictive Analysis of Football Player Statistics
+# Predictive Analysis of Football Player Statistics
 
-This project uses machine learning to predict next-season expected goals (xG) for football players based on historical performance data
+This project applies machine learning techniques to predict **next-season expected goals (xG)** for professional football players using historical performance data.
 
-The aim is to model player performance trends and explore long-term trajectory prediction using statistical and machine learning techniques
+The work focuses on modelling short-term performance persistence and longer-term player development trends through both statistical and temporal models.
 
+---
 
+## Aims and Objectives
 
+* Predict next-season xG using historical player data
+* Compare multiple modelling approaches (Baseline, Linear Regression, XGBoost, LSTM)
+* Analyse player performance trends over time
+* Evaluate model performance using MAE, RMSE, and R²
 
-Aims and Objectives
+---
 
-- Predict next-season xG using historical player data
-- Compare multiple models (Baseline, Linear Regression, XGBoost, LSTM)
-- Analyse player performance trends over time
-- Evaluate model performance using MAE, RMSE, and R²
+## Dataset
 
+* **Source:** FBref (via worldfootballR)
+* **Seasons:** 2018–2023
+* **Format:** Player–Season level data
 
+### Features used:
 
+* Age
+* Minutes played
+* xG (expected goals)
+* xA (expected assists)
+* Shots
+* Touches in penalty area
 
-Dataset
+### Target variable:
 
-- Source: FBref player statistics
-- Seasons: 2018–2023
-- Format: Player–Season level data
-- Features include:
-  - Age
-  - Minutes played
-  - xG, xA
-  - Shots
-  - Touches in penalty area
+* **xG_Next** — next-season expected goals (engineered via temporal shift)
 
-Target variable:
-- Next-season xG (xG_Next)
+---
 
+## Project Structure
 
+```
+├── data/                 # Raw and processed datasets
+├── preprocessingscripts/ # Data pipeline scripts
+├── models/               # Machine learning models
+├── gui/                  # Streamlit application
+├── graphs/               # Generated EDA figures
+├── .streamlit/           # Streamlit configuration
+├── requirements.txt
+├── readme
+```
 
+---
 
+## Data Pipeline
 
-Project Structure
+The dataset is constructed through a multi-stage pipeline:
 
-├── data/           # Raw and processed datasets  
-├── models/         # Machine learning models  
-├── gui/            # Streamlit GUI application  
-├── .streamlit/     # Streamlit config  
+1. Merge FBref datasets (standard, shooting, passing, possession, playing time)
+2. Rename and select modelling features
+3. Engineer target variables (xG_Next, Goals_Next)
+4. Apply final cleaning:
 
+   * Remove 2017 season (incomplete data)
+   * Convert age format
+   * Filter low-minute players
 
+> Note: The final dataset (`fbref_FinalModel_no2017.csv`) is already included and can be used directly without rebuilding the pipeline.
 
+---
 
-Models
+## Models
 
-- Baseline (previous season xG)
-- Linear Regression
-- XGBoost
-- LSTM (temporal modelling)
+* **Naive Baseline**
+  Predicts next-season xG = current-season xG
 
+* **Linear Regression**
+  Captures linear relationships between features and xG_Next
 
+* **XGBoost**
+  Gradient-boosted decision trees modelling non-linear interactions
 
+* **LSTM (Long Short-Term Memory)**
+  Temporal model using sequences of player seasons to capture development trends
 
-Evaluation Metrics
+---
 
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² Score
+## Evaluation Metrics
 
+* **MAE (Mean Absolute Error)** — primary metric
+* **RMSE (Root Mean Squared Error)**
+* **R² Score** — variance explained
 
+---
 
+## Installation
 
+### 1. Create virtual environment (recommended)
 
-How to Run
+```
+python -m venv .venv
+.\.venv\Scripts\activate
+```
 
-1. Install dependencies:
-   pip install -r requirements.txt
+### 2. Install dependencies
 
-2. Run models:
-   python models/01_baseline.py
+```
+pip install -r requirements.txt
+```
 
-3. Run Streamlit app:
-   streamlit run gui/streamlit_gui.py
+---
 
+## How to Run
 
+### Run baseline / model scripts
 
-Written by:
+```
+python models/01_baseline.py
+```
 
-Miles McGarty  31006237
-BSc Computer Science  
+### Run full model comparison
+
+```
+python models/04_model_comparison.py
+```
+
+### Launch Streamlit application
+
+```
+streamlit run gui/streamlit_gui.py
+```
+
+---
+
+## Notes on Reproducibility
+
+* The final cleaned dataset is provided in `data/`
+* Rebuilding the dataset from raw FBref files requires `.rds` files and the `pyreadr` package
+* All models are trained using a **time-based split** (train ≤ 2020, test = 2021) to avoid data leakage
+
+---
+
+## Author
+
+**Miles McGarty (31006237)**
+BSc Computer Science
 University of Reading
 
-
-
+---
