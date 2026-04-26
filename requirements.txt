@@ -1,0 +1,14 @@
+numpy>=1.23,<2.0
+pandas>=1.5,<2.2
+
+matplotlib>=3.6,<3.9
+seaborn>=0.12,<0.14
+
+scikit-learn>=1.2,<1.5
+xgboost>=1.7,<2.1
+tensorflow>=2.10,<2.16
+
+streamlit>=1.28,<1.36
+shap>=0.42,<0.46
+
+pyreadr>=0.4,<0.6
